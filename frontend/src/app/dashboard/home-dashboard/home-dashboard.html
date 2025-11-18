@@ -1,0 +1,124 @@
+<div style="padding: 2rem">
+  <div class="profile-section">
+    <h2 class="section-title">Profile Settings</h2>
+
+    <!-- Current Profile Display -->
+    <div class="current-profile" *ngIf="profileDate">
+      <h3 class="section-subtitle">Current Profile</h3>
+
+      <div class="profile-display">
+        <div class="profile-image-container">
+          <img [src]="profileDate.personalImg" alt="Personal Image" class="profile-image" />
+        </div>
+
+        <div class="profile-texts">
+          <div class="text-card">
+            <h4>🏠 Home Text</h4>
+            <p>{{ profileDate.homeTxt }}</p>
+          </div>
+
+          <div class="text-card">
+            <h4>👤 About Text</h4>
+            <p>{{ profileDate.aboutTxt }}</p>
+          </div>
+          <div class="text-card">
+            <h4>👤 Job</h4>
+            <p>{{ profileDate?.job }}</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-edit" (click)="openEditMode()">✏️ Edit Profile</button>
+    </div>
+
+    <!-- Edit Form -->
+    <div class="edit-profile-form" *ngIf="isEditMode">
+      <h3 class="form-title">{{ profileDate ? 'Update' : 'Create' }} Profile</h3>
+
+      <form (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label>
+            <span class="label-icon">📷</span>
+            Personal Image
+          </label>
+
+          <div class="image-upload-container">
+            <div class="image-preview" *ngIf="imagePreview">
+              <img [src]="imagePreview" alt="Preview" />
+              <button type="button" class="remove-image" (click)="removeImage()">×</button>
+            </div>
+
+            <div class="upload-area" *ngIf="!imagePreview">
+              <input
+                type="file"
+                #fileInput
+                (change)="onFileSelected($event)"
+                accept="image/*"
+                id="imageUpload"
+                hidden
+              />
+              <label for="imageUpload" class="upload-label">
+                <span class="upload-icon">📁</span>
+                <span>Click to upload image</span>
+                <small>PNG, JPG, GIF up to 5MB</small>
+              </label>
+            </div>
+          </div>
+
+          <!-- Home Text -->
+          <div class="form-group">
+            <label>
+              <span class="label-icon">🏠</span>
+              Home Text
+            </label>
+            <textarea
+              [(ngModel)]="formData.homeTxt"
+              name="homeTxt"
+              rows="4"
+              placeholder="Enter your home page introduction text..."
+            ></textarea>
+          </div>
+
+          <!-- About Text -->
+          <div class="form-group">
+            <label>
+              <span class="label-icon">👤</span>
+              About Text
+            </label>
+            <textarea
+              [(ngModel)]="formData.aboutTxt"
+              name="aboutTxt"
+              rows="6"
+              placeholder="Tell visitors about yourself..."
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label>
+              <span class="label-icon">👤</span>
+              job
+            </label>
+            <textarea
+              [(ngModel)]="formData.job"
+              name="job"
+              rows="3"
+              placeholder="your job title..."
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-cancel" (click)="cancelEdit()">Cancel</button>
+            <button type="submit" class="btn-submit">
+              {{ profileDate ? 'Update' : 'Save' }} Profile
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- No Profile Message -->
+    <div class="no-profile" *ngIf="!profileDate && !isEditMode">
+      <p>No profile information found. Create your profile to get started!</p>
+      <button class="btn-create" (click)="openEditMode()">➕ Create Profile</button>
+    </div>
+  </div>
+</div>

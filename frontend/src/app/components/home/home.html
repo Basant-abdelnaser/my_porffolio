@@ -1,0 +1,31 @@
+<p>home works!</p>
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Hi, I'm <span class="gradient-text">Basant</span></h1>
+      <p class="subtitle">{{ myData.job }}</p>
+      <p>
+        {{ myData.homeTxt }}
+      </p>
+      <div class="btn-group">
+        <button class="btn btn-primary"><i class="fas fa-download"></i> View Resume</button>
+        <button class="btn btn-outline"><i class="fab fa-linkedin"></i> Let's Connect</button>
+      </div>
+
+      <div class="social-links">
+        <a href="https://github.com/Basant-abdelnaser" target="_blank"
+          ><i class="fab fa-github"></i
+        ></a>
+        <a href="https://www.linkedin.com/in/basant-abdelnaser-412321255/" target="_blank"
+          ><i class="fab fa-linkedin"></i
+        ></a>
+        <a href="mailto:basantabdelnaser438@gmail.com" target="_blank"
+          ><i class="fas fa-envelope"></i
+        ></a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img [src]="myData?.personalImg" alt="Basant Abdelnaser" />
+    </div>
+  </div>
+</section>

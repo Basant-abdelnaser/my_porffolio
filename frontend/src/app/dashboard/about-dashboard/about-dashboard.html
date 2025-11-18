@@ -1,0 +1,96 @@
+<div style="padding: 2rem">
+  <div class="posts-section">
+    <h2 class="section-title">My About</h2>
+
+    <!-- Add Form -->
+    <div class="add-post-form">
+      <h3 class="form-title">Add New Post</h3>
+      <form (ngSubmit)="onSubmit(postDate, postTitle, postDescription)">
+        <div class="form-group">
+          <label for="postDate">Date</label>
+          <input
+            type="text"
+            id="postDate"
+            #postDate
+            placeholder="e.g., 2025-01-15 or January 15, 2025"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="postTitle">Title</label>
+          <input type="text" id="postTitle" #postTitle placeholder="Enter post title" required />
+        </div>
+
+        <div class="form-group">
+          <label for="postDescription">Description</label>
+          <textarea
+            id="postDescription"
+            #postDescription
+            placeholder="Enter post description"
+            rows="4"
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Add Post</button>
+      </form>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="edit-modal" *ngIf="isEditing">
+      <div class="modal-content">
+        <h3 class="form-title">Edit Post</h3>
+        <form (ngSubmit)="updatePost()">
+          <div class="form-group">
+            <label for="editDate">Date</label>
+            <input type="text" id="editDate" [(ngModel)]="editForm.date" name="date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editTitle">Title</label>
+            <input type="text" id="editTitle" [(ngModel)]="editForm.title" name="title" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editDescription">Description</label>
+            <textarea
+              id="editDescription"
+              [(ngModel)]="editForm.description"
+              name="description"
+              rows="4"
+              required
+            ></textarea>
+          </div>
+
+          <div class="modal-buttons">
+            <button type="submit" class="btn-submit">Update</button>
+            <button type="button" class="btn-cancel" (click)="cancelEdit()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Posts Container -->
+    <div class="posts-container">
+      <h3 class="posts-title">Your Posts</h3>
+
+      <div class="posts-grid" *ngIf="posts.length > 0; else noPosts">
+        <div class="post-card" *ngFor="let post of posts">
+          <div class="post-actions">
+            <button class="edit-btn" (click)="editPost(post)" title="Edit">✎</button>
+            <button class="delete-btn" (click)="deletePost(post._id)" title="Delete">×</button>
+          </div>
+
+          <div class="post-date">{{ post.date }}</div>
+          <h4 class="post-title">{{ post.title }}</h4>
+          <p class="post-description">{{ post.description }}</p>
+        </div>
+      </div>
+
+      <ng-template #noPosts>
+        <p class="no-posts">No posts yet. Add your first post above!</p>
+      </ng-template>
+    </div>
+  </div>
+</div>

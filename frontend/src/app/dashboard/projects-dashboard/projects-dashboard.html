@@ -1,0 +1,132 @@
+<div style="padding: 2rem">
+  <div class="projects-section">
+    <h2 class="section-title">My Projects</h2>
+
+    <!-- Add Project Form -->
+    <div class="add-project-form">
+      <h3 class="form-title">Add New Project</h3>
+      <form (ngSubmit)="onSubmit(projectTitle, projectDesc, githubUrl, liveUrl, techniques)">
+        <div class="form-group">
+          <label>Project Title</label>
+          <input type="text" #projectTitle placeholder="e.g., E-commerce Website" required />
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea
+            #projectDesc
+            rows="4"
+            placeholder="Describe your project..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>GitHub URL</label>
+            <input type="url" #githubUrl placeholder="https://github.com/..." required />
+          </div>
+
+          <div class="form-group">
+            <label>Live Demo URL</label>
+            <input type="url" #liveUrl placeholder="https://..." required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Techniques Used (comma separated)</label>
+          <input type="text" #techniques placeholder="e.g., React, Node.js, MongoDB" required />
+        </div>
+
+        <button type="submit" class="btn-submit">Add Project</button>
+      </form>
+    </div>
+
+    <!-- Projects Display -->
+    <div class="projects-container">
+      <h3 class="projects-title">Your Projects</h3>
+
+      <div class="no-projects" *ngIf="projects.length === 0">
+        No projects added yet. Add your first project above!
+      </div>
+
+      <div class="projects-grid" *ngIf="projects.length > 0">
+        <div class="project-card" *ngFor="let project of projects">
+          <div class="project-header">
+            <h4 class="project-title">{{ project.title }}</h4>
+            <div class="project-actions">
+              <button class="edit-btn" (click)="editProject(project._id)">
+                <span>✏️</span>
+              </button>
+              <button class="delete-btn" (click)="deleteProject(project._id)">
+                <span>×</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="project-description">{{ project.description }}</p>
+
+          <div class="project-techniques">
+            <span class="technique-badge" *ngFor="let tech of project.techs">
+              {{ tech }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" *ngIf="isEditModaOpen" (click)="closeEditModal()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>Edit Project</h3>
+          <button class="modal-close" (click)="closeEditModal()">×</button>
+        </div>
+
+        <form (ngSubmit)="updateProject()">
+          <div class="form-group">
+            <label>Project Title</label>
+            <input type="text" [(ngModel)]="editingProject.title" name="title" required />
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea
+              [(ngModel)]="editingProject.description"
+              name="description"
+              rows="4"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>GitHub URL</label>
+              <input type="url" [(ngModel)]="editingProject.githup" name="githup" required />
+            </div>
+
+            <div class="form-group">
+              <label>Live Demo URL</label>
+              <input type="url" [(ngModel)]="editingProject.liveDemo" name="liveDemo" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Techniques (comma separated)</label>
+            <input
+              type="text"
+              [(ngModel)]="editingProject.techsString"
+              name="techniques"
+              required
+            />
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" (click)="closeEditModal()">Cancel</button>
+            <button type="submit" class="btn-submit">Update Project</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

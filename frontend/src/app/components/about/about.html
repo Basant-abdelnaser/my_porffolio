@@ -1,0 +1,15 @@
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-content">
+      <p class="intro">{{ abouttxt }}</p>
+      <div class="timeline">
+        <div class="timeline-item" *ngFor="let item of aboutData">
+          <div class="timeline-date"><i class="fas fa-graduation-cap"></i> {{ item.date }}</div>
+          <h4>{{ item.title }}</h4>
+          <p>{{ item.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
